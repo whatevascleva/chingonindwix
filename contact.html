@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Ruya Labs</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="announcement-bar">
+    <p>Free shipping on orders over $50 · Use code <strong>RUYA10</strong> for 10% off your first order</p>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="nav-left">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+        <a href="policies.html">Policies</a>
+      </nav>
+      <a href="index.html" class="site-logo">Ruya Labs</a>
+      <div class="header-icons">
+        <button class="icon-btn cart-btn" aria-label="Cart" id="cart-toggle">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count">0</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="contact.html">Contact</a>
+      <a href="policies.html">Policies</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Contact Us</h1>
+        <p>We'd love to hear from you. Reach out anytime.</p>
+      </div>
+    </section>
+
+    <section class="page-content">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h2>Get in Touch</h2>
+            <p>Have a question about an order, a product, or just want to say hi? Fill out the form and we'll get back to you within 1–2 business days.</p>
+            <div class="contact-details">
+              <div class="contact-detail-item">
+                <strong>Email</strong>
+                <span>hello@ruyalabs.com</span>
+              </div>
+              <div class="contact-detail-item">
+                <strong>Response Time</strong>
+                <span>Within 1–2 business days</span>
+              </div>
+              <div class="contact-detail-item">
+                <strong>Hours</strong>
+                <span>Mon–Fri, 9am–5pm EST</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <div class="form-group">
+              <label for="cf-name">Name</label>
+              <input type="text" id="cf-name" required placeholder="Your name" />
+            </div>
+            <div class="form-group">
+              <label for="cf-email">Email</label>
+              <input type="email" id="cf-email" required placeholder="your@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="cf-subject">Subject</label>
+              <select id="cf-subject">
+                <option value="">Select a topic…</option>
+                <option>Order inquiry</option>
+                <option>Return or exchange</option>
+                <option>Product question</option>
+                <option>Wholesale</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" rows="6" required placeholder="Tell us how we can help…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-dark">Send Message</button>
+            <p class="form-success" id="form-success">Thanks! We'll be in touch soon.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ruya Labs. All rights reserved.</p>
+        <nav class="footer-nav">
+          <a href="policies.html#privacy">Privacy Policy</a>
+          <a href="policies.html#refund">Refund Policy</a>
+          <a href="policies.html#terms">Terms of Service</a>
+          <a href="policies.html#shipping">Shipping Policy</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3>Your Cart</h3>
+      <button class="cart-close" id="cart-close">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p class="cart-empty">Your cart is empty.</p>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+      <div class="cart-total"><span>Total</span><span id="cart-total-price">$0.00</span></div>
+      <a href="#" class="btn btn-dark full-width">Checkout</a>
+    </div>
+  </aside>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.querySelectorAll('input,select,textarea,button').forEach(el => el.disabled = true);
+      document.getElementById('form-success').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
